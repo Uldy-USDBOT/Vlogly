@@ -1,433 +1,275 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" translate="no" class="notranslate">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google" content="notranslate">
-<title>vlog.ly — نطاق معروض للبيع</title>
+<title>vlog.ly — Premium Domain For Sale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --purple:#4B3AEB;
-    --purple-dark:#241A8C;
-    --purple-deep:#1A1268;
-    --purple-light:#EDEBFE;
-    --orange:#FF9F1C;
-    --green:#1FAA6B;
-    --ink:#1B1730;
-    --paper:#FFFFFF;
-    --muted:#6C6790;
-    --line:#E7E4FA;
+    --bg:#0c0a10;
+    --panel:#151220;
+    --panel-2:#1b1729;
+    --line:rgba(255,255,255,0.08);
+    --line-strong:rgba(255,255,255,0.16);
+    --coral:#ff5d6c;
+    --violet:#8b5cf6;
+    --gold:#ffb84d;
+    --text:#f5f2fa;
+    --text-dim:#a79fc0;
+    --text-mute:#6c6484;
+    --danger:#ff6b7a;
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
+  *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Tajawal', sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
+    background:var(--bg); color:var(--text);
+    font-family:'Sora', sans-serif;
+    overflow-x:hidden; position:relative;
   }
-  .mono{font-family:'JetBrains Mono', monospace;}
-  a{color:inherit; text-decoration:none;}
 
-  /* header */
-  header{
-    background:var(--purple-deep); color:#fff;
-    position:sticky; top:0; z-index:50;
-  }
-  .nav{
-    max-width:1180px; margin:0 auto;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 24px;
-  }
-  .logo{font-size:22px; font-weight:800; display:flex; align-items:center; gap:10px;}
-  .logo .dot{color:var(--orange);}
-  .for-sale-pill{
-    font-size:11px; font-weight:700; letter-spacing:1px;
-    background:var(--green); color:#fff;
-    padding:4px 12px; border-radius:20px;
-  }
+  .glow-a{ position:fixed; top:-12%; left:-8%; width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,93,108,0.16) 0%, transparent 70%); z-index:0; pointer-events:none; }
+  .glow-b{ position:fixed; top:8%; right:-10%; width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle, rgba(139,92,246,0.16) 0%, transparent 70%); z-index:0; pointer-events:none; }
+
+  .wrap{ position:relative; z-index:2; max-width:1160px; margin:0 auto; padding:0 28px; }
+
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:26px 0; }
+  .brand{ font-family:'Bricolage Grotesque'; font-size:21px; font-weight:700; letter-spacing:-0.3px;
+    color:var(--text); display:flex; align-items:center; gap:9px; }
+  .brand .rec{ width:9px; height:9px; border-radius:50%; background:var(--coral); box-shadow:0 0 10px var(--coral); }
+  .brand .ext{ color:var(--coral); }
   .nav-cta{
-    background:var(--orange); color:var(--ink);
-    padding:10px 22px; border-radius:8px; font-weight:700; font-size:14px;
-    transition:filter .2s;
+    font-family:inherit; font-size:13.5px; font-weight:600; padding:10px 20px;
+    border-radius:100px; background:var(--coral); color:#1a0508; text-decoration:none;
+    display:flex; align-items:center; gap:7px; transition:transform .2s ease;
   }
-  .nav-cta:hover{filter:brightness(1.08);}
+  .nav-cta:hover{ transform:translateY(-2px); }
 
-  /* hero */
-  .hero{
-    background:linear-gradient(180deg, var(--purple) 0%, var(--purple-dark) 100%);
-    color:#fff; text-align:center;
-    padding:80px 24px 90px;
-    position:relative; overflow:hidden;
+  .hero{ padding:64px 0 30px; text-align:center; }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px;
+    color:var(--gold); border:1px solid var(--line-strong); background:rgba(255,184,77,0.06);
+    padding:8px 18px; border-radius:100px; margin-bottom:34px; font-weight:600; letter-spacing:0.4px;
   }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background:
-      radial-gradient(circle at 12% 20%, rgba(255,159,28,0.16), transparent 45%),
-      radial-gradient(circle at 88% 80%, rgba(255,255,255,0.08), transparent 45%);
+  .badge::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  .hero h1{
+    font-family:'Bricolage Grotesque'; font-size:clamp(46px, 9vw, 100px); font-weight:800; line-height:0.98;
+    letter-spacing:-2px; color:var(--text); margin-bottom:22px;
   }
-  .hero-inner{max-width:760px; margin:0 auto; position:relative; z-index:2;}
-  .sale-badge{
-    display:inline-flex; align-items:center; gap:8px;
-    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25);
-    padding:8px 18px; border-radius:24px; font-size:13px; font-weight:700;
-    margin-bottom:28px;
+  .hero h1 .ext{ background:linear-gradient(120deg, var(--coral), var(--violet));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.tagline{
+    font-size:clamp(16px, 2.1vw, 20px); color:var(--text-dim);
+    max-width:600px; margin:0 auto 42px; line-height:1.8; font-weight:400;
   }
-  .sale-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green); animation:pulse 1.6s infinite ease-in-out;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
-  .domain-name{
-    font-size:clamp(48px, 10vw, 90px);
-    font-weight:800; letter-spacing:-1px; direction:ltr; margin-bottom:20px;
+  .cta-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    font-family:inherit; font-size:15px; font-weight:600; padding:16px 32px;
+    border-radius:12px; border:1px solid transparent; cursor:pointer;
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
-  .domain-name .dot{color:var(--orange);}
-  .hero p{
-    font-size:18px; color:rgba(255,255,255,0.82);
-    max-width:560px; margin:0 auto 40px;
-  }
-  .price-box{
-    display:inline-flex; align-items:center; gap:18px;
-    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22);
-    border-radius:16px; padding:20px 32px; margin-bottom:36px;
-  }
-  .price-box .label{font-size:12px; color:rgba(255,255,255,0.6); margin-bottom:4px;}
-  .price-box .amount{font-size:34px; font-weight:800;}
-  .price-box .sep{width:1px; height:40px; background:rgba(255,255,255,0.25);}
-  .hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
-  .btn-primary{
-    background:var(--orange); color:var(--ink);
-    padding:15px 32px; border-radius:8px; font-weight:700; font-size:16px;
-    transition:filter .15s;
-  }
-  .btn-primary:hover{filter:brightness(1.08);}
-  .btn-ghost{
-    border:1.5px solid rgba(255,255,255,0.4); color:#fff;
-    padding:15px 32px; border-radius:8px; font-weight:700; font-size:16px;
-    transition:background .2s;
-  }
-  .btn-ghost:hover{background:rgba(255,255,255,0.1);}
+  .btn-primary{ background:var(--coral); color:#1a0508; box-shadow:0 10px 26px rgba(255,93,108,0.25); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 32px rgba(255,93,108,0.34); }
+  .btn-ghost{ background:rgba(255,255,255,0.03); color:var(--text); border-color:var(--line-strong); }
+  .btn-ghost:hover{ border-color:var(--violet); transform:translateY(-2px); }
 
-  /* stats strip */
+  .frame-section{ padding:24px 0 90px; }
+  .player{
+    position:relative; border:1px solid var(--line-strong); border-radius:20px; overflow:hidden;
+    background:linear-gradient(150deg, var(--panel), var(--panel-2));
+    aspect-ratio:16/8; max-height:460px; display:flex; align-items:center; justify-content:center;
+  }
+  .player .rec-badge{
+    position:absolute; top:18px; left:18px; z-index:3; display:flex; align-items:center; gap:7px;
+    font-size:12px; font-weight:600; color:var(--coral); background:rgba(12,10,16,0.6);
+    padding:6px 12px; border-radius:100px; border:1px solid var(--line-strong);
+  }
+  .player .rec-badge .dot{ width:7px; height:7px; border-radius:50%; background:var(--coral); }
+  .player .time{
+    position:absolute; bottom:18px; right:18px; z-index:3; font-size:12px; color:var(--text-dim);
+    background:rgba(12,10,16,0.6); padding:6px 12px; border-radius:100px; border:1px solid var(--line-strong);
+  }
+  .play-btn{
+    width:82px; height:82px; border-radius:50%; background:rgba(255,255,255,0.06);
+    border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center;
+    position:relative; z-index:2;
+  }
+  .play-btn svg{ width:30px; height:30px; margin-left:4px; }
+  .player-domain{
+    position:absolute; z-index:2; bottom:56px; left:0; right:0; text-align:center;
+    font-family:'Bricolage Grotesque'; font-size:15px; letter-spacing:2px; color:var(--text-mute);
+  }
+
   .stats{
-    background:var(--ink); color:#fff;
-    display:grid; grid-template-columns:repeat(4,1fr);
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    margin-bottom:110px;
   }
-  .stat{
-    text-align:center; padding:30px 16px;
-    border-inline-start:1px solid rgba(255,255,255,0.1);
-  }
-  .stat:first-child{border-inline-start:none;}
-  .stat .num{font-size:26px; font-weight:800; color:var(--orange); font-family:'JetBrains Mono', monospace;}
-  .stat .lab{font-size:12.5px; color:rgba(255,255,255,0.6); margin-top:6px;}
+  .stat{ background:var(--panel); padding:30px 18px; text-align:center; }
+  .stat .num{ font-family:'Bricolage Grotesque'; font-size:28px; font-weight:800; color:var(--coral); margin-bottom:6px; letter-spacing:-0.5px; }
+  .stat .lbl{ font-size:13px; color:var(--text-dim); }
 
-  /* sections */
-  section{padding:90px 24px;}
-  .section-inner{max-width:1100px; margin:0 auto;}
-  .eyebrow{
-    font-size:13px; font-weight:700; letter-spacing:2px;
-    color:var(--purple); margin-bottom:12px; text-align:center;
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .section-head .eyebrow{
+    color:var(--violet); font-size:12.5px; letter-spacing:2.5px;
+    font-weight:700; text-transform:uppercase; margin-bottom:14px; display:block;
   }
-  .section-title{
-    font-size:clamp(30px,5vw,44px); font-weight:800; text-align:center; margin-bottom:16px;
-  }
-  .section-sub{
-    text-align:center; color:var(--muted); max-width:580px; margin:0 auto 56px; font-size:16px;
-  }
+  .section-head h2{ font-family:'Bricolage Grotesque'; font-size:clamp(28px,4vw,42px); font-weight:800; letter-spacing:-1px; }
 
-  /* why grid */
-  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
-  .why-item{
-    background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:30px;
-    transition:transform .2s, box-shadow .2s;
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:110px; }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:32px 26px;
+    transition:border-color .25s ease, transform .25s ease;
   }
-  .why-item:hover{transform:translateY(-5px); box-shadow:0 18px 36px rgba(75,58,235,0.1);}
-  .why-icon{
-    width:46px; height:46px; border-radius:12px; background:var(--purple-light);
-    color:var(--purple); display:flex; align-items:center; justify-content:center;
-    font-size:20px; margin-bottom:18px;
+  .card:hover{ border-color:var(--line-strong); transform:translateY(-5px); }
+  .card .icon{
+    width:50px; height:50px; border-radius:13px; background:rgba(255,93,108,0.08);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    font-size:22px; color:var(--coral);
   }
-  .why-item h3{font-size:19px; font-weight:800; margin-bottom:8px;}
-  .why-item p{font-size:14.5px; color:var(--muted);}
+  .card h3{ font-family:'Bricolage Grotesque'; font-size:18px; font-weight:700; margin-bottom:12px; }
+  .card p{ font-size:14px; color:var(--text-dim); line-height:1.85; }
 
-  /* ideal for */
-  .ideal-band{background:var(--purple-light);}
-  .tag-cloud{display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
-  .tag{
-    background:#fff; border:1.5px solid var(--line);
-    padding:12px 22px; border-radius:24px; font-size:14.5px; font-weight:700;
-    color:var(--ink);
+  .contact{
+    padding:60px 0 120px; border-top:1px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; text-align:center;
   }
+  .contact .eyebrow{
+    color:var(--violet); font-size:12.5px; letter-spacing:2.5px;
+    font-weight:700; text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  .contact h2{ font-family:'Bricolage Grotesque'; font-size:clamp(28px,4vw,44px); font-weight:800; margin-bottom:18px; letter-spacing:-1px; }
+  .contact p{ color:var(--text-dim); font-size:15.5px; line-height:1.9; margin-bottom:36px; max-width:520px; }
 
-  /* offer / contact */
-  .contact-wrap{
-    display:grid; grid-template-columns:1fr 1.3fr; gap:0;
-    background:var(--purple-deep); border-radius:22px; overflow:hidden;
-    box-shadow:0 30px 60px rgba(27,23,48,0.18);
+  .whatsapp-card{
+    display:inline-flex; align-items:center; gap:16px; background:var(--panel);
+    border:1px solid var(--line-strong); border-radius:16px; padding:20px 28px;
+    text-decoration:none; transition:all .2s ease;
   }
-  .contact-info{
-    background:var(--purple-deep); color:#fff;
-    padding:48px 42px; display:flex; flex-direction:column; justify-content:center;
-    position:relative;
+  .whatsapp-card:hover{ border-color:var(--coral); transform:translateY(-3px); }
+  .wa-icon{
+    width:48px; height:48px; border-radius:12px; background:var(--coral);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    box-shadow:0 8px 20px rgba(255,93,108,0.28);
   }
-  .contact-info::before{
-    content:"";
-    position:absolute; inset:0;
-    background:radial-gradient(circle at 20% 15%, rgba(255,159,28,0.18), transparent 45%),
-               radial-gradient(circle at 90% 90%, rgba(75,58,235,0.5), transparent 50%);
-  }
-  .contact-info-inner{position:relative; z-index:2;}
-  .contact-info .eyebrow{color:var(--orange); text-align:right; margin-bottom:14px;}
-  .contact-info h2{font-size:28px; font-weight:800; margin-bottom:14px;}
-  .contact-info p{font-size:15px; color:rgba(255,255,255,0.72); margin-bottom:30px;}
-  .contact-item{display:flex; align-items:center; gap:14px; padding:14px 0; border-top:1px solid rgba(255,255,255,0.14);}
-  .contact-item:first-of-type{border-top:none;}
-  .contact-icon{
-    width:40px; height:40px; border-radius:10px; background:rgba(255,255,255,0.1);
-    display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;
-  }
-  .contact-item .label{font-size:12px; color:rgba(255,255,255,0.55); margin-bottom:2px;}
-  .contact-item .value{font-size:15px; font-weight:700;}
-  .contact-item .value:hover{color:var(--orange);}
-  .whatsapp-btn{
-    margin-top:26px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    background:var(--orange); color:var(--ink); font-weight:700; font-size:15px;
-    padding:13px 24px; border-radius:8px; transition:filter .2s;
-  }
-  .whatsapp-btn:hover{filter:brightness(1.08);}
+  .wa-icon svg{ width:24px; height:24px; }
+  .whatsapp-card .wa-text{ text-align:left; }
+  .whatsapp-card .wa-text .t1{ font-weight:700; color:var(--text); font-size:15px; }
+  .whatsapp-card .wa-text .t2{ font-size:13px; color:var(--text-dim); direction:ltr; }
 
-  .contact-form{background:#fff; padding:48px 42px;}
-  .contact-form h3{font-size:20px; font-weight:800; margin-bottom:6px;}
-  .contact-form .form-sub{font-size:14px; color:var(--muted); margin-bottom:26px;}
-  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
-  .field{display:flex; flex-direction:column; gap:7px;}
-  .field.full{grid-column:1 / -1;}
-  .field label{font-size:13px; font-weight:700; color:var(--ink);}
-  .field input, .field select, .field textarea{
-    border:1.5px solid var(--line); border-radius:9px;
-    padding:12px 14px; font-family:'Tajawal', sans-serif; font-size:14.5px;
-    color:var(--ink); background:#F7F6FE;
-    transition:border-color .2s;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--purple);}
-  .field textarea{resize:vertical; min-height:90px;}
-  .form-submit{
-    width:100%; margin-top:8px;
-    background:var(--purple); color:#fff; border:none;
-    padding:15px; border-radius:9px; font-family:'Tajawal', sans-serif;
-    font-weight:700; font-size:15.5px; cursor:pointer; transition:filter .2s;
-  }
-  .form-submit:hover{filter:brightness(1.1);}
-  .form-note{font-size:12px; color:var(--muted); margin-top:12px; text-align:center;}
+  footer{ border-top:1px solid var(--line); padding:30px 0; text-align:center; font-size:13px; color:var(--text-mute); }
 
-  /* footer */
-  footer{background:var(--purple-deep); color:rgba(255,255,255,0.6); padding:36px 24px; text-align:center; font-size:13px;}
+  .float-wa{
+    position:fixed; bottom:26px; right:26px; z-index:50;
+    width:58px; height:58px; border-radius:50%; background:var(--coral);
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    box-shadow:0 10px 26px rgba(255,93,108,0.4);
+    transition:transform .2s ease;
+  }
+  .float-wa:hover{ transform:translateY(-3px); }
+  .float-wa svg{ width:27px; height:27px; }
 
-  @media (max-width:860px){
-    .stats{grid-template-columns:repeat(2,1fr);}
-    .stat:nth-child(3){border-inline-start:none;}
-    .why-grid{grid-template-columns:1fr;}
-    .contact-wrap{grid-template-columns:1fr; border-radius:18px;}
-    .contact-info, .contact-form{padding:36px 26px;}
-    .form-row{grid-template-columns:1fr;}
-    .price-box{flex-direction:column; gap:10px; padding:20px;}
-    .price-box .sep{display:none;}
+  @media(max-width:860px){
+    .grid3{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .whatsapp-card{ flex-direction:column; text-align:center; }
+    .whatsapp-card .wa-text{ text-align:center; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="nav">
-    <span class="logo">vlog<span class="dot">.ly</span> <span class="for-sale-pill">للبيع</span></span>
-    <a href="#offer" class="nav-cta">قدّم عرضك</a>
-  </div>
-</header>
+<div class="glow-a"></div>
+<div class="glow-b"></div>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div class="sale-badge"><span class="dot"></span> متاح الآن للشراء الفوري</div>
-    <div class="domain-name">vlog<span class="dot">.ly</span></div>
-    <p>نطاق قصير، سهل التذكر، وجاهز ليكون اسم علامتك التجارية القادمة في عالم الفيديو والمحتوى الرقمي.</p>
-    <div class="price-box">
-      <div>
-        <div class="label">السعر المطلوب</div>
-        <div class="amount">تواصل للسعر</div>
+<div class="wrap">
+  <nav>
+    <div class="brand"><span class="rec"></span>vlog<span class="ext">.ly</span></div>
+    <a class="nav-cta" href="https://wa.me/218918883918?text=Hello%2C%20I%27m%20interested%20in%20the%20domain%20vlog.ly" target="_blank">
+      Message us
+    </a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">Premium domain — available now</div>
+    <h1>vlog<span class="ext">.ly</span></h1>
+    <p class="tagline">Four letters. One word every creator already knows. The domain your content platform, agency, or personal brand has been waiting for.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://wa.me/218918883918?text=Hello%2C%20I%27m%20interested%20in%20the%20domain%20vlog.ly" target="_blank">
+        Message on WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#contact">Learn more</a>
+    </div>
+  </section>
+
+  <section class="frame-section">
+    <div class="player">
+      <div class="rec-badge"><span class="dot"></span>LIVE</div>
+      <div class="time">00:00 / ∞</div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24" fill="#f5f2fa"><path d="M8 5v14l11-7z"/></svg>
       </div>
-      <div class="sep"></div>
-      <div>
-        <div class="label">طريقة الدفع</div>
-        <div class="amount" style="font-size:16px; font-weight:700;">نقل آمن عبر وسيط</div>
+      <div class="player-domain">V L O G . L Y</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="num">4</div><div class="lbl">Characters total</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">Never listed before</div></div>
+    <div class="stat"><div class="num">.LY</div><div class="lbl">Distinctive extension</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">Owner only — you</div></div>
+  </section>
+
+  <section id="why">
+    <div class="section-head">
+      <span class="eyebrow">Why this domain</span>
+      <h2>Built for creators</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">▶</div>
+        <h3>Instantly understood</h3>
+        <p>Everyone knows what a vlog is. The moment people see this domain, they know exactly what kind of platform or channel it points to.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✦</div>
+        <h3>Short and brandable</h3>
+        <p>Four letters, no numbers, no hyphens. Easy to say out loud, easy to type, easy to put on a thumbnail or a business card.</p>
+      </div>
+      <div class="card">
+        <div class="icon">◆</div>
+        <h3>A rare digital asset</h3>
+        <p>Generic, dictionary-word domains this short rarely reach the market. Owning vlog.ly means owning a name that won't come up again.</p>
       </div>
     </div>
-    <div class="hero-ctas">
-      <a href="#offer" class="btn-primary">قدّم عرض شراء</a>
-      <a href="#why" class="btn-ghost">لماذا هذا النطاق؟</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<div class="stats">
-  <div class="stat"><div class="num mono">4</div><div class="lab">أحرف فقط</div></div>
-  <div class="stat"><div class="num mono">.ly</div><div class="lab">امتداد قصير ورائج</div></div>
-  <div class="stat"><div class="num mono">100%</div><div class="lab">جاهز للنقل الفوري</div></div>
-  <div class="stat"><div class="num mono">1</div><div class="lab">مالك واحد فقط</div></div>
+  <section class="contact" id="contact">
+    <span class="eyebrow">Next step</span>
+    <h2>Ready to own vlog.ly?</h2>
+    <p>Reach out directly on WhatsApp — we'll reply with pricing, transfer details, and answer any questions right away.</p>
+    <a class="whatsapp-card" href="https://wa.me/218918883918?text=Hello%2C%20I%27m%20interested%20in%20the%20domain%20vlog.ly" target="_blank">
+      <div class="wa-icon">
+        <svg viewBox="0 0 24 24" fill="#1a0508"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.06c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.11-4.85-4.3-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.58.81 2 .88 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.34 1.44.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.19-.3.39-.24.65-.15.27.1 1.68.79 1.97.94.29.15.48.22.55.34.08.13.08.71-.16 1.39z"/></svg>
+      </div>
+      <div class="wa-text">
+        <div class="t1">Message us now on WhatsApp</div>
+        <div class="t2">+218 918 883 918</div>
+      </div>
+    </a>
+  </section>
 </div>
 
-<section id="why">
-  <div class="section-inner">
-    <div class="eyebrow">لماذا vlog.ly</div>
-    <h2 class="section-title">نطاق يستحق أن يكون علامة</h2>
-    <p class="section-sub">اسم قصير، واضح المعنى، ومناسب لأي مشروع في مجال الفيديو والمحتوى — فرصة نادرة لبناء علامة تجارية بامتداد مختصر.</p>
+<footer><div class="wrap">© 2026 vlog.ly</div></footer>
 
-    <div class="why-grid">
-      <div class="why-item">
-        <div class="why-icon">✦</div>
-        <h3>اسم قصير وسهل النطق</h3>
-        <p>4 أحرف فقط قبل الامتداد، سهل التذكر والكتابة والمشاركة شفهياً وكتابياً.</p>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">🎯</div>
-        <h3>معنى واضح ومباشر</h3>
-        <p>الاسم "vlog" مرتبط مباشرة بصناعة المحتوى المرئي، ما يجعله مثالياً لمنصة أو أداة أو مجتمع صنّاع فيديو.</p>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">🔗</div>
-        <h3>امتداد Domain Hack</h3>
-        <p>امتداد .ly. يكتمل الاسم بصرياً ولفظياً كـ"vlog" الكامل — نمط تسمية اعتمدته علامات عالمية معروفة.</p>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">🚀</div>
-        <h3>جاهز للإطلاق فوراً</h3>
-        <p>لا حاجة لانتظار أو تفاوض معقد — النطاق متاح للنقل إلى حسابك خلال أيام من إتمام الاتفاق.</p>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">🛡️</div>
-        <h3>نقل آمن وموثّق</h3>
-        <p>نوفّر خيار إتمام الصفقة عبر خدمة وسيط نطاقات موثوقة لضمان حقوق الطرفين.</p>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">📈</div>
-        <h3>سوق نامٍ باستمرار</h3>
-        <p>صناعة الفيديو والمحتوى القصير في نمو متسارع — امتلاك اسم يعكسها مباشرة استثمار في مكانة مبكرة.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ideal-band">
-  <div class="section-inner">
-    <div class="eyebrow">مثالي لـ</div>
-    <h2 class="section-title">من يمكنه استخدام هذا النطاق؟</h2>
-    <p class="section-sub">اسم مرن يناسب أكثر من فكرة مشروع.</p>
-    <div class="tag-cloud">
-      <span class="tag">منصة استضافة فيديو</span>
-      <span class="tag">مجتمع صنّاع محتوى</span>
-      <span class="tag">أداة تحرير فيديو</span>
-      <span class="tag">وكالة تسويق بالفيديو</span>
-      <span class="tag">مدونة فيديو شخصية</span>
-      <span class="tag">ستارت أب إعلامي</span>
-      <span class="tag">منصة بث مباشر</span>
-      <span class="tag">أرشيف محتوى رقمي</span>
-    </div>
-  </div>
-</section>
-
-<section id="offer">
-  <div class="section-inner">
-    <div class="eyebrow">قدّم عرضك</div>
-    <h2 class="section-title">مهتم بالشراء؟</h2>
-    <p class="section-sub">عبّئ النموذج وسنرد عليك بأقرب وقت لمناقشة السعر وتفاصيل النقل.</p>
-
-    <div class="contact-wrap">
-      <div class="contact-info">
-        <div class="contact-info-inner">
-          <div class="eyebrow">معلومات التواصل</div>
-          <h2>لنتحدث عن الصفقة</h2>
-          <p>لأي استفسار عن النطاق أو لتقديم عرض مباشر، تواصل معنا عبر أي من القنوات التالية.</p>
-
-          <div class="contact-item">
-            <div class="contact-icon">✉️</div>
-            <div>
-              <div class="label">البريد الإلكتروني</div>
-              <a class="value" href="mailto:tech.co.ly@gmail.com">tech.co.ly@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📞</div>
-            <div>
-              <div class="label">الهاتف</div>
-              <a class="value" href="tel:+218917021437" dir="ltr" style="display:block; text-align:right;">+218 91 702 1437</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div>
-              <div class="label">الموقع</div>
-              <span class="value">طرابلس، ليبيا</span>
-            </div>
-          </div>
-
-          <a class="whatsapp-btn" href="https://wa.me/218917021437" target="_blank" rel="noopener">راسلنا عبر واتساب</a>
-        </div>
-      </div>
-
-      <div class="contact-form">
-        <h3>قدّم عرض شراء</h3>
-        <p class="form-sub">النموذج مجاني، وسيصلك ردنا مباشرة على بريدك أو هاتفك.</p>
-
-        <form action="mailto:tech.co.ly@gmail.com?subject=عرض شراء جديد لنطاق vlog.ly" method="GET" enctype="text/plain">
-
-          <div class="form-row">
-            <div class="field">
-              <label for="name">الاسم الكامل</label>
-              <input id="name" name="الاسم" type="text" placeholder="اسمك" required>
-            </div>
-            <div class="field">
-              <label for="email">البريد الإلكتروني</label>
-              <input id="email" name="البريد الإلكتروني" type="email" placeholder="you@example.com" required>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="phone">رقم الهاتف</label>
-              <input id="phone" name="رقم الهاتف" type="tel" placeholder="+218 9x xxx xxxx">
-            </div>
-            <div class="field">
-              <label for="offer">عرضك السعري (د.ل)</label>
-              <input id="offer" name="العرض السعري" type="text" placeholder="مثال: 15000 د.ل">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field full">
-              <label for="usage">ما هو استخدامك المقترح للنطاق؟</label>
-              <input id="usage" name="الاستخدام المقترح" type="text" placeholder="مثال: منصة فيديو، وكالة تسويق...">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field full">
-              <label for="message">رسالة إضافية (اختياري)</label>
-              <textarea id="message" name="الرسالة" placeholder="أخبرنا بأي تفاصيل إضافية..."></textarea>
-            </div>
-          </div>
-
-          <button type="submit" class="form-submit">إرسال العرض عبر البريد</button>
-          <p class="form-note">سيفتح هذا تطبيق البريد الإلكتروني لديك مع تعبئة البيانات تلقائياً — تأكد من الضغط على "إرسال" داخل التطبيق لإتمام العرض.</p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 vlog.ly — هذا النطاق معروض للبيع من قِبل مالكه الحالي. جميع الحقوق محفوظة.
-</footer>
+<a class="float-wa" href="https://wa.me/218918883918?text=Hello%2C%20I%27m%20interested%20in%20the%20domain%20vlog.ly" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#1a0508"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.06c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.11-4.85-4.3-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.58.81 2 .88 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.34 1.44.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.19-.3.39-.24.65-.15.27.1 1.68.79 1.97.94.29.15.48.22.55.34.08.13.08.71-.16 1.39z"/></svg>
+</a>
 
 </body>
 </html>
